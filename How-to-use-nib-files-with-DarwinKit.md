@@ -51,7 +51,8 @@ process.<br>
 <li>Start Xcode.</li>
 <li>Create a new empty XIB file by going to File -> New ->
 macOS-> User Interface -> Empty.<br>
-![template screen](template.png)
+![ShowLibrary](https://github.com/programmingkidx/macdriver/assets/19289541/94998765-4018-4db0-8489-98c0a23445f7)
+
 <br>
 <br>
 </li>
