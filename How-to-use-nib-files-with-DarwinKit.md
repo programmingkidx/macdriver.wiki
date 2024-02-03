@@ -92,7 +92,6 @@ time.
 <li>
 Click on the window's title bar.<br>
 <br>
-<style type="text/css"></style>
 </li>
 <li>
 <p style="line-height: 100%; margin-bottom: 0in">In the
@@ -105,12 +104,6 @@ Application".<br>
 </p>
 </li>
 <li>
-<title></title>
-<meta name="generator" content="LibreOffice 7.5.3.2 (MacOSX)">
-<style type="text/css">
-@page { size: 8.5in 11in; margin: 0.79in }
-p { line-height: 115%; margin-bottom: 0.1in; background: transparent }
-</style>
 <p style="line-height: 100%; margin-bottom: 0in">
 Click on the button.</p>
 </li>
@@ -273,13 +266,5 @@ the window we created. <br>
 <p>The button and the textfield are looked up by tag number, bound
 to local variables, and then setup for use.<br>
 </p>
-<p>
-</p>
-<title></title>
-<meta name="generator" content="LibreOffice 7.5.3.2 (MacOSX)">
-<style type="text/css">
-@page { size: 8.5in 11in; margin: 0.79in }
-p { line-height: 115%; margin-bottom: 0.1in; background: transparent }
-</style>
 </body>
 </html>
