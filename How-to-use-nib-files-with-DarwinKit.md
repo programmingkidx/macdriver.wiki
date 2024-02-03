@@ -115,6 +115,9 @@ How the application should look:<br>
 <li>Copy and paste this code into the file:<br>
 <br>
 
+	// File: main.go
+	// Description: Uses a NIB file to display the interface
+	// Run directions: go run main.go
 	package main
 
 	import (
