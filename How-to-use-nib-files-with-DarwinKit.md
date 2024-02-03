@@ -113,7 +113,8 @@ How the application should look:<br>
 <li>Save this file in the same folder as the xib file. </li>
 <li>Copy and paste this code into the file:<br>
 <br>
-`
+
+<pre>
 // File: main.go
 // Description: Uses a NIB file to display the interface
 // Run directions: go run main.go
@@ -191,9 +192,7 @@ func doButton(sender objc.Object) {
 	fmt.Println("button pushed")
 	textField.SetStringValue("You pushed the button")
 }
-`
-<br>
-<br>
+</pre>
 </li>
 <li>Open the Terminal application.</li>
 <li>cd to the folder that contains all the project files.<br>
