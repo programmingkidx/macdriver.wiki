@@ -216,18 +216,7 @@ ibtool --compile MainMenu.nib MainMenu.xib</li>
 go run main.go</li>
 </ol>
 Congratulations! You have finished making your application.<br>
-<u><br>
-Issues<br>
-<br>
-</u>If you see this error while using the ibtool:<br>
-<u></u>xcode-select: error: tool 'ibtool' requires Xcode, but active
-developer directory '/Library/Developer/CommandLineTools' is a
-command line tools instance<br>
-<br>
-Run this command to fix this problem:<br>
-<pre>sudo xcode-select -s /Applications/Xcode.app/Contents/Developer</pre><br>
-<br>
-<u></u>
+<br><br>
 <p><u>How the Program Works</u></p>
 <p>The root level of the nib file contains four items, File's Owner,
 First Responder, Application, and the window we created. The Nib
@@ -240,5 +229,18 @@ the window we created. <br>
 <p>The button and the textfield are looked up by tag number, bound
 to local variables, and then setup for use.<br>
 </p>
+
+<u>
+<br>
+Issues<br>
+<br>
+</u>If you see this error while using the ibtool:<br>
+<u></u>xcode-select: error: tool 'ibtool' requires Xcode, but active
+developer directory '/Library/Developer/CommandLineTools' is a
+command line tools instance<br>
+<br>
+Run this command to fix this problem:<br>
+<pre>sudo xcode-select -s /Applications/Xcode.app/Contents/Developer</pre><br>
+<br>
 </body>
 </html>
