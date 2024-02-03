@@ -51,6 +51,7 @@ process.<br>
 <li>Start Xcode.</li>
 <li>Create a new empty XIB file by going to File -> New ->
 macOS-> User Interface -> Empty.<br>
+![template screen](template.png)
 <br>
 <br>
 </li>
@@ -114,91 +115,89 @@ How the application should look:<br>
 <li>Copy and paste this code into the file:<br>
 <br>
 
-<pre>
-// File: main.go
-// Description: Uses a NIB file to display the interface
-// Run directions: go run main.go
+	package main
 
-package main
+	import (
+		"fmt"
+		"os"
+		"github.com/progrium/macdriver/macos/appkit"
+		f "github.com/progrium/macdriver/macos/foundation"
+		"github.com/progrium/macdriver/objc"
+		"github.com/progrium/macdriver/helper/action"
+		"unsafe"
+	)
 
-import (
-	"fmt"
-	"os"
-	"github.com/progrium/macdriver/macos/appkit"
-	f "github.com/progrium/macdriver/macos/foundation"
-	"github.com/progrium/macdriver/objc"
-	"github.com/progrium/macdriver/helper/action"
-	"unsafe"
-)
+	// used by both main() and doButton()
+	var textField appkit.TextField
 
-// used by both main() and doButton()
-var textField appkit.TextField
+	func main() {
+		// setup the application
+		app := appkit.Application_SharedApplication()
+		app.SetActivationPolicy(appkit.ApplicationActivationPolicyRegular)
+		app.ActivateIgnoringOtherApps(true)
 
-func main() {
-	// setup the application
-	app := appkit.Application_SharedApplication()
-	app.SetActivationPolicy(appkit.ApplicationActivationPolicyRegular)
-	app.ActivateIgnoringOtherApps(true)
+		// get the nib file's data
+		godata, err := os.ReadFile("MainMenu.nib")
+		handleError(err != nil, "Failed to load nib file")
+		myNib := appkit.NewNibWithNibDataBundle(godata, nil)
 
-	// get the nib file's data
-	godata, err := os.ReadFile("MainMenu.nib")
-	handleError(err != nil, "Failed to load nib file")
-	myNib := appkit.NewNibWithNibDataBundle(godata, nil)
+		// obtain all root level objects from the nib file
+		var myObjects = f.Array_Array()
+		status := myNib.InstantiateWithOwnerTopLevelObjects(nil, unsafe.Pointer(&myObjects))
+		handleError(status == false, "Failed to instantiate nib file")
 
-	// obtain all root level objects from the nib file
-	var myObjects = f.Array_Array()
-	status := myNib.InstantiateWithOwnerTopLevelObjects(nil, unsafe.Pointer(&myObjects))
-	handleError(status == false, "Failed to instantiate nib file")
+		// find the window and display it
+		// assumes there is only one window object at the root level
+		var i uint
+		var mainWindow appkit.Window
+		for i = 0; i < myObjects.Count(); i++ {
+			theObject := myObjects.ObjectAtIndex(i)
+			if theObject.IsKindOfClass(objc.GetClass("NSWindow")) {
+				mainWindow = appkit.WindowFrom(theObject.Ptr())
+				mainWindow.OrderFront(nil)
+				break
+			}
+		}
 
-	// find the window and display it
-	// assumes there is only one window object at the root level
-	var i uint
-	var mainWindow appkit.Window
-	for i = 0; i < myObjects.Count(); i++ {
-		theObject := myObjects.ObjectAtIndex(i)
-		if theObject.IsKindOfClass(objc.GetClass("NSWindow")) {
-			mainWindow = appkit.WindowFrom(theObject.Ptr())
-			mainWindow.OrderFront(nil)
-			break
+		// if the window was not found
+		handleError(mainWindow.IsNil(), "Failed to find the window object")
+
+		// setup the button
+		aButton := mainWindow.ContentView().ViewWithTag(1)
+		handleError(aButton.IsNil(), "Failed to find the button object")
+		action.Set(appkit.ButtonFrom(aButton.Ptr()), doButton)
+
+		// setup the textfield
+		textFieldView := mainWindow.ContentView().ViewWithTag(2)
+		handleError(textFieldView.IsNil(), "Failed to find the textfield object")
+		textField = appkit.TextFieldFrom(textFieldView.Ptr())
+
+		// start the main loop
+		app.Run()
+	}
+
+	// handles any error situations
+	func handleError(isProblem bool, errorMessage string) {
+		if isProblem == true {
+			panic(errorMessage)
 		}
 	}
 
-	// if the window was not found
-	handleError(mainWindow.IsNil(), "Failed to find the window object")
-
-	// setup the button
-	aButton := mainWindow.ContentView().ViewWithTag(1)
-	handleError(aButton.IsNil(), "Failed to find the button object")
-	action.Set(appkit.ButtonFrom(aButton.Ptr()), doButton)
-
-	// setup the textfield
-	textFieldView := mainWindow.ContentView().ViewWithTag(2)
-	handleError(textFieldView.IsNil(), "Failed to find the textfield object")
-	textField = appkit.TextFieldFrom(textFieldView.Ptr())
-
-	// start the main loop
-	app.Run()
-}
-
-// handles any error situations
-func handleError(isProblem bool, errorMessage string) {
-	if isProblem == true {
-		panic(errorMessage)
+	// called when the user pushes the button
+	func doButton(sender objc.Object) {
+		fmt.Println("button pushed")
+		textField.SetStringValue("You pushed the button")
 	}
-}
 
-// called when the user pushes the button
-func doButton(sender objc.Object) {
-	fmt.Println("button pushed")
-	textField.SetStringValue("You pushed the button")
-}
-</pre>
+
 </li>
 <li>Open the Terminal application.</li>
 <li>cd to the folder that contains all the project files.<br>
 </li>
 <li>Run this command to setup the program:<br>
-go mod init program</li>
+	go mod init program
+
+</li>
 <li>Then open the file go.mod and add these lines to the end of
 the file:<br>
 require github.com/progrium/macdriver v0.5.0  <br>
