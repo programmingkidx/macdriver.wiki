@@ -1,8 +1,5 @@
 <html>
 <head>
-
-<meta http-equiv="content-type" content="text/html; charset=UTF-8">
-<h1>How to use nib files with DarwinKit</h1>
 </head>
 <body>
 <p style="line-height: 100%; margin-bottom: 0in">
