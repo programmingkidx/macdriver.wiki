@@ -2,22 +2,11 @@
 <head>
 
 <meta http-equiv="content-type" content="text/html; charset=UTF-8">
-<title>How to use nib files with DarwinKit</title>
+<h1>How to use nib files with DarwinKit</h1>
 </head>
 <body>
-<meta http-equiv="content-type" content="text/html; charset=UTF-8">
-<p style="line-height: 100%; margin-bottom: 0in"><font size="+2"><b>
-How to use nib files with DarwinKit<br>
-</b></font></p>
 <p style="line-height: 100%; margin-bottom: 0in">
-<meta http-equiv="content-type" content="text/html; charset=UTF-8">
-</p>
-<p style="line-height: 100%; margin-bottom: 0in">
-<title></title>
-<meta name="generator" content="LibreOffice 7.5.3.2 (MacOSX)">
-<style type="text/css">
-@page { size: 8.5in 11in; margin: 0.79in }
-p { line-height: 115%; margin-bottom: 0.1in; background: transparent }</style><u><br>
+
 </u><u>Assumptions made in this tutorial</u><br>
 </p>
 <ul>
@@ -51,13 +40,6 @@ place.<br>
 <p>
 <meta http-equiv="content-type" content="text/html; charset=UTF-8">
 </p>
-<p>
-<title></title>
-<meta name="generator" content="LibreOffice 7.5.3.2 (MacOSX)">
-<style type="text/css">
-@page { size: 8.5in 11in; margin: 0.79in }
-p { line-height: 115%; margin-bottom: 0.1in; background: transparent }
-</style>
 <p style="line-height: 100%; margin-bottom: 0in">
 With DarwinKit you can create full Mac OS applications. There is
 no need to use code to create the user interface. You can use
@@ -106,16 +88,9 @@ window stay open for subsequent drags.</li>
 </li>
 <li>Do the same thing for the push button except enter 2 this
 time.
-<meta http-equiv="content-type" content="text/html;
-charset=UTF-8">
 </li>
 <li>
-<title></title>
-<meta name="generator" content="LibreOffice 7.5.3.2 (MacOSX)">
-<style type="text/css">
-@page { size: 8.5in 11in; margin: 0.79in }
-p { line-height: 115%; margin-bottom: 0.1in; background: transparent</style>Click
-on the window's title bar.<br>
+Click on the window's title bar.<br>
 <br>
 <style type="text/css"></style>
 </li>
