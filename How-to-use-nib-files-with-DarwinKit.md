@@ -113,104 +113,85 @@ How the application should look:<br>
 <li>Save this file in the same folder as the xib file. </li>
 <li>Copy and paste this code into the file:<br>
 <br>
-// File: main.go<br>
-// Description: Uses a NIB file to display the interface<br>
-// Run directions: go run main.go<br>
-<br>
-package main<br>
-<br>
-import (<br>
-    "fmt"<br>
-    "os"<br>
-    "github.com/progrium/macdriver/macos/appkit"<br>
-    f
-"github.com/progrium/macdriver/macos/foundation"<br>
-    "github.com/progrium/macdriver/objc"<br>
-    "github.com/progrium/macdriver/helper/action"<br>
-    "unsafe"<br>
-)<br>
-<br>
-// used by both main() and doButton()<br>
-var textField appkit.TextField<br>
-<br>
-func main() {<br>
-    // setup the application<br>
-    app := appkit.Application_SharedApplication()<br>
-   
-app.SetActivationPolicy(appkit.ApplicationActivationPolicyRegular)<br>
-    app.ActivateIgnoringOtherApps(true)<br>
-        <br>
-    // get the nib file's data<br>
-    godata, err := os.ReadFile("MainMenu.nib")<br>
-    handleError(err != nil, "Failed to load nib
-file")<br>
-    myNib :=
-appkit.NewNibWithNibDataBundle(godata, nil)<br>
-    <br>
-    // obtain all root level objects from the nib
-file<br>
-    var myObjects = f.Array_Array()<br>
-    status :=
-myNib.InstantiateWithOwnerTopLevelObjects(nil,
-unsafe.Pointer(&myObjects))<br>
-    handleError(status == false, "Failed to
-instantiate nib file")<br>
-<br>
-    // find the window and display it<br>
-    // assumes there is only one window object at
-the root level<br>
-    var i uint<br>
-    var mainWindow appkit.Window<br>
-    for i = 0; i < myObjects.Count(); i++ {<br>
-        theObject :=
-myObjects.ObjectAtIndex(i)<br>
-        if
-theObject.IsKindOfClass(objc.GetClass("NSWindow")) {<br>
-           
-mainWindow = appkit.WindowFrom(theObject.Ptr())<br>
-           
-mainWindow.OrderFront(nil)<br>
-            break<br>
-        }<br>
-    }<br>
-<br>
-    // if the window was not found<br>
-    handleError(mainWindow.IsNil(), "Failed to
-find the window object")<br>
-<br>
-    // setup the button<br>
-    aButton :=
-mainWindow.ContentView().ViewWithTag(1)<br>
-    handleError(aButton.IsNil(), "Failed to find
-the button object")<br>
-    action.Set(appkit.ButtonFrom(aButton.Ptr()),
-doButton)<br>
-<br>
-    // setup the textfield<br>
-    textFieldView :=
-mainWindow.ContentView().ViewWithTag(2)<br>
-    handleError(textFieldView.IsNil(), "Failed to
-find the textfield object")<br>
-    textField =
-appkit.TextFieldFrom(textFieldView.Ptr())<br>
-<br>
-    // start the main loop<br>
-    app.Run()<br>
-}<br>
-<br>
-// handles any error situations<br>
-func handleError(isProblem bool, errorMessage string) {<br>
-    if isProblem == true {<br>
-        panic(errorMessage)<br>
-    }<br>
-}<br>
-<br>
-// called when the user pushes the button<br>
-func doButton(sender objc.Object) {<br>
-    fmt.Println("button pushed")<br>
-    textField.SetStringValue("You pushed the
-button")<br>
-}<br>
+`
+// File: main.go
+// Description: Uses a NIB file to display the interface
+// Run directions: go run main.go
+
+package main
+
+import (
+	"fmt"
+	"os"
+	"github.com/progrium/macdriver/macos/appkit"
+	f "github.com/progrium/macdriver/macos/foundation"
+	"github.com/progrium/macdriver/objc"
+	"github.com/progrium/macdriver/helper/action"
+	"unsafe"
+)
+
+// used by both main() and doButton()
+var textField appkit.TextField
+
+func main() {
+	// setup the application
+	app := appkit.Application_SharedApplication()
+	app.SetActivationPolicy(appkit.ApplicationActivationPolicyRegular)
+	app.ActivateIgnoringOtherApps(true)
+
+	// get the nib file's data
+	godata, err := os.ReadFile("MainMenu.nib")
+	handleError(err != nil, "Failed to load nib file")
+	myNib := appkit.NewNibWithNibDataBundle(godata, nil)
+
+	// obtain all root level objects from the nib file
+	var myObjects = f.Array_Array()
+	status := myNib.InstantiateWithOwnerTopLevelObjects(nil, unsafe.Pointer(&myObjects))
+	handleError(status == false, "Failed to instantiate nib file")
+
+	// find the window and display it
+	// assumes there is only one window object at the root level
+	var i uint
+	var mainWindow appkit.Window
+	for i = 0; i < myObjects.Count(); i++ {
+		theObject := myObjects.ObjectAtIndex(i)
+		if theObject.IsKindOfClass(objc.GetClass("NSWindow")) {
+			mainWindow = appkit.WindowFrom(theObject.Ptr())
+			mainWindow.OrderFront(nil)
+			break
+		}
+	}
+
+	// if the window was not found
+	handleError(mainWindow.IsNil(), "Failed to find the window object")
+
+	// setup the button
+	aButton := mainWindow.ContentView().ViewWithTag(1)
+	handleError(aButton.IsNil(), "Failed to find the button object")
+	action.Set(appkit.ButtonFrom(aButton.Ptr()), doButton)
+
+	// setup the textfield
+	textFieldView := mainWindow.ContentView().ViewWithTag(2)
+	handleError(textFieldView.IsNil(), "Failed to find the textfield object")
+	textField = appkit.TextFieldFrom(textFieldView.Ptr())
+
+	// start the main loop
+	app.Run()
+}
+
+// handles any error situations
+func handleError(isProblem bool, errorMessage string) {
+	if isProblem == true {
+		panic(errorMessage)
+	}
+}
+
+// called when the user pushes the button
+func doButton(sender objc.Object) {
+	fmt.Println("button pushed")
+	textField.SetStringValue("You pushed the button")
+}
+`
 <br>
 <br>
 </li>
