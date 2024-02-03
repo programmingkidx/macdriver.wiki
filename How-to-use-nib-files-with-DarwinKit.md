@@ -238,9 +238,6 @@ ibtool --compile MainMenu.nib MainMenu.xib</li>
 go run main.go</li>
 </ol>
 Congratulations! You have finished making your application.<br>
-<br>
-<br>
-<br>
 <u><br>
 Issues<br>
 <br>
@@ -251,7 +248,6 @@ command line tools instance<br>
 <br>
 Run this command to fix this problem:<br>
 sudo xcode-select -s /Applications/Xcode.app/Contents/Developer<br>
-<br>
 <br>
 <u></u>
 <p><u>How the Program Works</u></p>
