@@ -198,8 +198,7 @@ How the application should look:<br>
 <li>cd to the folder that contains all the project files.<br>
 </li>
 <li>Run this command to setup the program:<br>
-	go mod init program
-
+<pre>go mod init program</pre>
 </li>
 <li>Then open the file go.mod and add these lines to the end of
 the file:<br>
@@ -226,7 +225,7 @@ developer directory '/Library/Developer/CommandLineTools' is a
 command line tools instance<br>
 <br>
 Run this command to fix this problem:<br>
-sudo xcode-select -s /Applications/Xcode.app/Contents/Developer<br>
+<pre>sudo xcode-select -s /Applications/Xcode.app/Contents/Developer</pre><br>
 <br>
 <u></u>
 <p><u>How the Program Works</u></p>
