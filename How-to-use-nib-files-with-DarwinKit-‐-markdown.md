@@ -1,9 +1,3 @@
-<html>
-<head>
-</head>
-<body>
-<p style="line-height: 100%; margin-bottom: 0in">
-
 </u><u>Assumptions made in this tutorial</u><br>
 </p>
 <ul>
@@ -34,9 +28,6 @@ Do you want to create an user interface with drag and drop ease?</p>
 <p>If you said yes to these questions then you are in the right
 place.<br>
 </p>
-<p>
-<meta http-equiv="content-type" content="text/html; charset=UTF-8">
-</p>
 <p style="line-height: 100%; margin-bottom: 0in">
 With DarwinKit you can create full Mac OS applications. There is
 no need to use code to create the user interface. You can use
@@ -51,7 +42,7 @@ process.<br>
 <li>Start Xcode.</li>
 <li>Create a new empty XIB file by going to File -> New ->
 macOS-> User Interface -> Empty.<br>
-![ShowLibrary](https://github.com/programmingkidx/macdriver/assets/19289541/94af0d32-bbed-40fa-a79f-46a87aa05b8a)
+![ShowLibrary](https://github.com/programmingkidx/macdriver/assets/19289541/c1901b83-99ac-4e86-ba90-8818ba21fb7d)
 
 
 <br>
@@ -244,5 +235,3 @@ command line tools instance<br>
 Run this command to fix this problem:<br>
 <pre>sudo xcode-select -s /Applications/Xcode.app/Contents/Developer</pre><br>
 <br>
-</body>
-</html>
